@@ -1,0 +1,146 @@
+<!doctype html>
+<html>
+<head>
+<link rel="shortcut icon" href="images/h-logo.jpg" type="image/x-icon">	
+<style>
+	
+@import url("https://fonts.googleapis.com/css2?family=Oswald&display=swap");
+:root {
+  --blue: #3697f2;
+  --darkgray: #222;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Oswald", sans-serif;
+}
+body {
+  background-color: #ffffcc;
+  color: black;
+}
+.hidden {
+  display: none;
+}
+.fadeout {
+  animation: 500ms fadeout 1;
+}
+.fadein {
+  animation: 500ms fadein 1;
+}
+main {
+  text-align: center;
+  width: 50%;
+  margin: 10vh auto;
+  padding: 1em;
+  border: 1px solid var(--darkgray);
+  border-radius: 10px;
+}
+input:not([type="checkbox"]) {
+  display: block;
+  margin: 10px auto;
+  border: 0;
+  outline: 0;
+  border-bottom: 1px solid var(--darkgray);
+  caret-color: var(--blue);
+  background-color: transparent;
+  width: 50%;
+  padding: 2px 5px;
+  color: #black;
+}
+small {
+  display: none;
+  margin: 0 auto;
+  text-align: start;
+  width: 50%;
+  color: #ff0000;
+}
+a,
+a:visited {
+  border: 1px solid var(--darkgray);
+  border-radius: 10px;
+  color: var(--blue);
+  padding: 5px 8px;
+  text-decoration: none;
+  transition: all 400ms;
+  display: block;
+  width: 100px;
+  margin: 10px auto;
+}
+a:hover,
+a:visited:hover {
+  background-color: #fff;
+  color: #222;
+}
+#buttons {
+  margin: 20px auto;
+  width: 50%;
+  text-align: start;
+}
+#buttons button {
+  cursor: pointer;
+  background-color: transparent;
+  border: 0;
+  color: #444;
+}
+#buttons .active {
+  color: var(--blue);
+  border-bottom: 1px solid var(--blue);
+  animation: 2s fadein 1;
+}
+
+@keyframes fadein {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes fadeout {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}	
+<meta charset="utf-8">
+<title>login</title>
+</style>
+</head>
+
+<body>
+	<main>
+	<div id="register-form">
+    <h1>Welcome, please register</h1>
+    <form>
+      <input id="email-r" type="email" placeholder="Email" />
+      <small id="warning-emailempty">Email field is empty</small>
+      <input id="username-r" type="text" placeholder="Username" />
+      <small id="warning-usernameempty">Username is empty</small>
+      <input id="password-r" type="password" placeholder="Password" />
+      <small id="warning-passlength">Passwords must be 8 digits in length</small>
+      <input id="password-repeat-r" type="password" placeholder="Repeat Password" />
+      <small id="warning-passmatch">Passwords must match</small>
+      <input type="checkbox" onclick="showPass()" /> Show password
+      <a id="reg-btn" onclick="register()" href="#">Register</a>
+    </form>
+  </div>
+  <div id="login-form" class="hidden">
+    <h1>Welcome back, please login</h1>
+    <form>
+      <input id="username-l" type="text" placeholder="Username" />
+      <input id="password-l" type="password" placeholder="Password" />
+      <input type="checkbox" onclick="showPassLogin()" /> Show password
+      <a onclick="login()" href="#">Login</a>
+    </form>
+  </div>
+  <div id="buttons">
+    <button onclick="changeForm(this)" class="active">Register</button>
+    <button onclick="changeForm(this)" style="margin-left: 20px">Login</button>
+  </div>
+	</main>	
+	<script src="login.js"></script>
+</body>
+</html>
